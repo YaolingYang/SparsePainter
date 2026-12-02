@@ -2583,7 +2583,7 @@ void doLDAS(hMat &LDA_result,
       while(gdright_add < window-left_distance){
         // how long distance from enough
         double distance_from_enough = window-left_distance-gdright_add;
-        gdright_add=window+gd[i]-gd[j];
+        gdright_add=window-(gd[j]-gd[i]);
         if(gdright_add <= window-left_distance){
           // estimated distance still not enough or just enough
           if(j==i+nsnp_right[i]){
@@ -2619,7 +2619,7 @@ void doLDAS(hMat &LDA_result,
       while(gdleft_add < window-right_distance){
         // how long distance from enough
         double distance_from_enough = window-right_distance-gdleft_add;
-        gdleft_add=gd[j]-(gd[i]-window);
+        gdleft_add=window-(gd[i]-gd[j]);
         if(gdleft_add <= window-right_distance){
           // estimated distance still not enough or just enough
           if(j==i-nsnp_left[i]){
